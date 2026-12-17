@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="content-type" content="text/html; charset=utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"><meta content="yes" name="apple-mobile-web-app-capable"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta content="telephone=no" name="format-detection"><meta name="description" content=""><title>Google Gemini 4 云端开发指南 | 鹤图工坊</title><link rel="stylesheet" type="text/css" href="/css/style.css?v=1.0.0"><link rel="stylesheet" type="text/css" href="https://unpkg.com/normalize.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/pure-min.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/grids-responsive-min.css"><link rel="stylesheet" href="https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css"><script type="text/javascript" src="https://unpkg.com/jquery/dist/jquery.min.js"></script><link rel="icon" mask="" sizes="any" href="/favicon.ico"><link rel="Shortcut Icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script src="https://www.googletagmanager.com/gtag/js?id=G-PZWJMD6DJN" async></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PZWJMD6DJN');
+</script><script type="text/javascript" src="https://unpkg.com/clipboard/dist/clipboard.min.js"></script><script type="text/javascript" src="https://unpkg.com/toastr/build/toastr.min.js"></script><link rel="stylesheet" href="https://unpkg.com/toastr/build/toastr.min.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div class="body_container"><div id="header"><div class="site-name"><h1 class="hidden">Google Gemini 4 云端开发指南</h1><a id="logo" href="/.">鹤图工坊</a><p class="description">深耕几何算法与CAD软件开发，细悟工程实践之道，</p></div><div id="nav-menu"><a class="current" href="/."><i class="fa fa-home"> 首页</i></a><a href="/cadhistory/"><i class="fa fa-desktop"> 《CAD软件历史》</i></a><a href="/archives/"><i class="fa fa-archive"> 归档</i></a><a href="/about/"><i class="fa fa-user"> 关于</i></a><a href="/atom.xml"><i class="fa fa-rss"> 订阅</i></a></div></div><div class="pure-g" id="layout"><div class="pure-u-1 pure-u-md-3-4"><div class="content_container"><div class="post"><h1 class="post-title">Google Gemini 4 云端开发指南</h1><div class="post-meta">2026-12-16<span> | </span><span class="category"><a href="/categories/AI/">AI</a></span></div><div class="post-content"><p>谷歌发布 Gemini 4 后，尤其是 11 月 18 日刚上线的 <strong>Neon</strong> 模型，可谓火力全开。它既保留了“北美大豆包”一贯的高情商，又补上了不逊色于 OpenAI Astra 6.2 的智商。刚好赶上黑色星期五，Google AI Pro 首年只要 99.99 美元，我果断薅了一波羊毛。</p>
+<h3 id="一、Gemini-4-的“额度之谜”"><a href="#一、Gemini-4-的“额度之谜”" class="headerlink" title="一、Gemini 4 的“额度之谜”"></a>一、Gemini 4 的“额度之谜”</h3><p>入手后我发现，Google AI Pro 套餐其实包含了<strong>三个相互独立的 AI 额度</strong>：</p>
+<ul>
+<li><strong><code>gemini.google.com</code>（网页版）</strong>：纯对话交互，不能直接读本地文件，也不能作为 Coding Agent 使用，且不支持 Carbon 高级模型。但它能联动 Google Notebook、直读 Google Drive 网盘，玩法很多。</li>
+<li>**<code>antigravity.google.com</code>**：谷歌收购的 Coding Agent，独立团队、独立额度、更新极快，可以使用 Carbon 高级模型。</li>
+<li>**<code>notebook.google.com</code>**：专门用来建笔记本、整理多份文件并展开深度对话的工具。</li>
+</ul>
+<p>实测下来，<strong>Gemini 网页版的额度远大于 Antigravity</strong>。虽然网页版定位不是 Coding Agent，但稍微折腾一下，照样能用它跑云端开发。</p>
+<h3 id="二、动手前先厘清两个功能边界"><a href="#二、动手前先厘清两个功能边界" class="headerlink" title="二、动手前先厘清两个功能边界"></a>二、动手前先厘清两个功能边界</h3><p>很多教程容易把下面两个概念混为一谈，实际上它们是网页版里两套定位不同的机制，<strong>不能直接通过 Developer Mode 调用 Gemini 内置的云端电脑</strong>：</p>
+<ol>
+<li><strong>内置云端电脑（Remote Computer &#x2F; Task VM）</strong>：隶属于 <strong>Task（任务）模式</strong>。Google 为账号分配了一台硬件隔离的 Debian Linux 虚拟机（默认断网），在设置里开启网络访问后即可操作外部仓库。</li>
+<li><strong>Gemini Apps Developer Mode (<code>[gemini.google.com/devmode](https://gemini.google.com/devmode)</code>)<strong>：定位是</strong>自定义远程 MCP Server 的接入与调试面板</strong>。它本身不提供虚拟机，而是通过公网 HTTPS 协议连接外部 MCP 服务（比如 GitHub 官方远程 MCP，或你自己搭建的云主机 MCP）。</li>
+</ol>
+<blockquote>
+<p><strong>重要前提（两个条件缺一不可）：</strong><br>注册 Gemini 的 Google 账号必须是<strong>美国地区</strong>，且界面语言设为<strong>英文（English US）</strong>。此外还有一个容易忽略的坑——必须开启账号的 <strong>Activity history（活动记录）</strong>。如果你介意 Google 使用你的对话数据做训练，本文介绍的方法完全不适用，切记。</p>
+</blockquote>
+<h3 id="三、三种玩法对比：该选哪条路？"><a href="#三、三种玩法对比：该选哪条路？" class="headerlink" title="三、三种玩法对比：该选哪条路？"></a>三、三种玩法对比：该选哪条路？</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>方案一：Task 模式 + 内置云端电脑</th>
+<th>方案二：Developer Mode + 自建云主机 MCP</th>
+<th>补充：原生“导入代码”</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>执行环境</strong></td>
+<td>Google 托管的云端 Linux VM</td>
+<td>你自己的云主机（VPS）或本地机器</td>
+<td>无终端，仅对话上下文读取</td>
+</tr>
+<tr>
+<td><strong>私有仓读写</strong></td>
+<td>支持（通过 PAT &#x2F; <code>gh</code> 克隆、推送、提 PR）</td>
+<td>支持（在你的服务器上本地操作 Git）</td>
+<td><strong>仅只读快照</strong>（上限 5,000 文件 &#x2F; 100 MB）</td>
+</tr>
+<tr>
+<td><strong>算力规格</strong></td>
+<td>2 vCPU &#x2F; ~7.8 GiB RAM &#x2F; 无 GPU &#x2F; ~19 GB 工作区</td>
+<td>取决于你自己的云主机配置</td>
+<td>不适用</td>
+</tr>
+<tr>
+<td><strong>主要短板</strong></td>
+<td>不支持构建 Docker；重度编译吃力；跨任务共享环境</td>
+<td>需自行维护公网 HTTPS 端点及 OAuth 鉴权</td>
+<td>无法同步新提交、无法跑测试</td>
+</tr>
+</tbody></table>
+<h3 id="四、方案一：Task-模式-内置云端电脑（零服务器，门槛最低）"><a href="#四、方案一：Task-模式-内置云端电脑（零服务器，门槛最低）" class="headerlink" title="四、方案一：Task 模式 + 内置云端电脑（零服务器，门槛最低）"></a>四、方案一：Task 模式 + 内置云端电脑（零服务器，门槛最低）</h3><p>如果你的目标是<strong>不自建任何服务器</strong>，直接借用 Gemini 网页端自带的云端电脑开发 GitHub 私有仓库：</p>
+<ol>
+<li><strong>开启云端电脑联网</strong>：进入 <code>gemini.google.com</code> → <strong>Settings</strong> → <strong>Task settings</strong> → 打开 <strong>Network access for remote computer</strong>。</li>
+<li><strong>在 Task 模式下初始化环境</strong>：新建对话并切换到 <strong>Task 模式</strong>。云端 VM 内可直接执行 Shell 命令，通过 <code>apt-get</code> 安装 <code>gh</code>（GitHub CLI），或把语言工具链部署到 <code>$HOME</code> 目录下。</li>
+<li><strong>接入 GitHub 私有仓库</strong>：为该环境单独签发一个<strong>精细权限令牌（Fine-grained PAT）</strong>，在云端克隆私有仓，即可完成修改、单测、开分支和提 PR。</li>
+</ol>
+<p><strong>使用时的硬限制与安全提醒：</strong></p>
+<ul>
+<li><strong>算力与容器限制</strong>：配置为 2 核 &#x2F; 约 7.8 GB 内存且无 GPU，适合脚本、Python、Node.js、Go 等中小型项目；不支持 Docker 镜像构建，大型项目全量编译会比较吃力。</li>
+<li><strong>跨任务共享环境与凭证隔离</strong>：同一账号下的所有 Task <strong>共享同一台云端电脑</strong>。如果其他任务抓取了不可信的外部网页或代码，理论上可能读取到沙箱内留存的令牌。务必遵守最小权限原则：</li>
+<li>PAT 仅授权单个目标私有仓库，不要给账号级全局权限；</li>
+<li>在 GitHub 侧为 <code>main</code> 分支开启保护规则（禁止直接 push，强制走 PR）；</li>
+<li>切勿在云端电脑里放生产密钥或 <code>.env</code> 机密文件。关闭网络开关或点击 <strong>Delete remote code execution data</strong> 会立即清空全部数据与工具。</li>
+</ul>
+<h3 id="五、方案二：Developer-Mode-接入远程-MCP（标准步骤）"><a href="#五、方案二：Developer-Mode-接入远程-MCP（标准步骤）" class="headerlink" title="五、方案二：Developer Mode 接入远程 MCP（标准步骤）"></a>五、方案二：Developer Mode 接入远程 MCP（标准步骤）</h3><p>如果你想让 Gemini 网页版直接调用 GitHub 官方远程 MCP，或者挂载外部服务，可以按 Google 官方文档（<em>Gemini Apps Developer Mode</em> 与 <em>OAuth 2.1 implementation guide</em>）及 GitHub 官方仓库（<code>github/github-mcp-server</code>）的标准流程配置：</p>
+<h4 id="第-1-步：在-GitHub-创建-OAuth-App"><a href="#第-1-步：在-GitHub-创建-OAuth-App" class="headerlink" title="第 1 步：在 GitHub 创建 OAuth App"></a>第 1 步：在 GitHub 创建 OAuth App</h4><p>打开 <code>[https://github.com/settings/developers](https://github.com/settings/developers)</code> → 左侧 <strong>OAuth Apps</strong> → 点击 <strong>New OAuth App</strong>，按以下信息填写：</p>
+<ul>
+<li><strong>Application name</strong>：任意名称（如 <code>Gemini-Web-MCP</code>）</li>
+<li><strong>Homepage URL</strong>：<code>[https://gemini.google.com](https://gemini.google.com)</code></li>
+<li><strong>Authorization callback URL</strong>：<code>[https://oauth-redirect.googleusercontent.com/r/](https://oauth-redirect.googleusercontent.com/r/)</code><br><em>（注：GitHub 回调地址不支持 <code>*</code> 通配符且仅允许单个 URL。若测试时跳转域名命中备用路径，请按实际 URL 调整为 <code>[https://oauth-redirect.googleusercontent.com/a/](https://oauth-redirect.googleusercontent.com/a/)</code> 或对应的 sandbox&#x2F;test 域名。）</em></li>
+</ul>
+<p>点击 <strong>Register application</strong>，复制 <strong>Client ID</strong>，再点击 <strong>Generate a new client secret</strong> 生成并妥善保存 <strong>Client Secret</strong>。</p>
+<blockquote>
+<p><strong>验证点：</strong> 手头已拿到 <code>Client ID</code> 和 <code>Client Secret</code> 两个字符串。</p>
+</blockquote>
+<h4 id="第-2-步：在-Gemini-Developer-Mode-添加自定义-MCP-应用"><a href="#第-2-步：在-Gemini-Developer-Mode-添加自定义-MCP-应用" class="headerlink" title="第 2 步：在 Gemini Developer Mode 添加自定义 MCP 应用"></a>第 2 步：在 Gemini Developer Mode 添加自定义 MCP 应用</h4><ol>
+<li>浏览器打开 <code>[https://gemini.google.com/devmode](https://gemini.google.com/devmode)</code>（或点击左下角 <strong>Settings → Gemini Apps Developer Mode</strong>）。</li>
+<li>在弹出的 <strong>Choose an app</strong> 对话框中点击 <strong>+ Create new</strong>。</li>
+<li>服务器 URL 填入 GitHub 官方远程 MCP 端点：<br><code>[https://api.githubcopilot.com/mcp/](https://api.githubcopilot.com/mcp/)</code></li>
+<li>展开 <strong>Additional settings → Show more</strong>（或在创建后的右侧面板切到 <strong>Authentication</strong> 标签页）：</li>
+</ol>
+<ul>
+<li>将认证模式从默认的 <em>Dynamic Client Registration</em> 切换为 <strong>Manual Client Registration</strong>。</li>
+<li>填入第 1 步获取的 <strong>Client ID</strong> 和 <strong>Client Secret</strong>。</li>
+<li>如需手动补全端点（展开 Advanced Settings），填入 GitHub 官方地址：</li>
+<li><strong>Authorization URL</strong>：<code>[https://github.com/login/oauth/authorize](https://github.com/login/oauth/authorize)</code></li>
+<li><strong>Token URL</strong>：<code>[https://github.com/login/oauth/access_token](https://github.com/login/oauth/access_token)</code></li>
+</ul>
+<ol start="5">
+<li>点击 <strong>Save</strong>，勾选安全提示后点击 <strong>Connect</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>验证点：</strong> 浏览器弹出 GitHub 授权页，点击 <strong>Authorize</strong> 跳回 Gemini 后，对话窗口出现保存自定义应用的弹窗。</p>
+</blockquote>
+<h4 id="第-3-步：Inspector-面板确认工具列表与排错"><a href="#第-3-步：Inspector-面板确认工具列表与排错" class="headerlink" title="第 3 步：Inspector 面板确认工具列表与排错"></a>第 3 步：Inspector 面板确认工具列表与排错</h4><p>查看右侧 <strong>Developer Mode 侧边栏</strong>：</p>
+<ul>
+<li>切到 <strong>Tool Schemas</strong> 标签页，确认已加载出 GitHub 工具（如 <code>get_file_contents</code>、<code>create_pull_request</code>、<code>search_repositories</code> 等）。</li>
+<li>在左侧发送测试指令（例如：<code>@GitHub 列出我名下的仓库</code>）。若未返回结果，切到右侧 <strong>Event Log</strong> 查看最新请求的 HTTP 状态码：</li>
+<li>**<code>401</code> &#x2F; <code>403**</code>：回调 URL 或 Token 权限不匹配；</li>
+<li>**<code>404</code>**：端点 URL 末尾斜杠或路径有误。</li>
+</ul>
+<blockquote>
+<p><strong>验证点：</strong> <code>Tool Schemas</code> 可见具体工具名，且 <code>Event Log</code> 返回 <code>200 OK</code>。</p>
+</blockquote>
+<h3 id="六、进阶：用-Developer-Mode-挂载你自己的云端开发机"><a href="#六、进阶：用-Developer-Mode-挂载你自己的云端开发机" class="headerlink" title="六、进阶：用 Developer Mode 挂载你自己的云端开发机"></a>六、进阶：用 Developer Mode 挂载你自己的云端开发机</h3><p>如果你需要<strong>高配算力、完整 Docker 环境、持久化磁盘，以及更严格的代码隔离</strong>，正确的进阶姿势是把 Developer Mode 接到你自己的云主机上：</p>
+<ol>
+<li><strong>准备云端开发机</strong>：在任意 VPS 或 Cloud Workstation 上配好 SSH&#x2F;Git 凭证并拉取私有仓库。</li>
+<li><strong>部署远程 HTTPS MCP 网关</strong>：在主机上运行支持 Streamable HTTP、提供文件读写和终端执行能力的 MCP Server（社区已有 <code>GemLatch</code>、<code>WebAI2PC</code>、<code>MachineKite</code> 等桥接方案），通过域名暴露 HTTPS 端点并配置 OAuth 2.1 认证（Developer Mode 目前仅支持 MCP URL 与 OAuth 配置，不支持静态自定义 Header）。</li>
+<li><strong>挂载使用</strong>：打开 <code>[gemini.google.com/devmode](https://gemini.google.com/devmode)</code> 新增自定义 MCP App 并完成 OAuth 授权，之后在对话中直接通过 <code>@应用名</code> 指挥你的云端主力机干活。</li>
+</ol>
+<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><ul>
+<li><strong>轻量级仓库 &#x2F; 临时跑原型</strong>：直接走 <strong>Task 模式内置云端电脑 + 单仓最小权限 PAT</strong>，省心且零成本。</li>
+<li><strong>长期主力开发 &#x2F; 重度编译 &#x2F; 敏感私有代码</strong>：建议用 <strong>Developer Mode 挂载自建云主机 MCP</strong>，或者干脆直接在云端开发机里跑 CLI 类的 Coding Agent。</li>
+</ul>
+<p>本文已发布于公众号：鹤图工坊。</p>
+</div><div class="post-copyright"><script type="text/javascript" src="/js/copyright.js?v=1.0.0" successtext="复制成功！"></script><link rel="stylesheet" type="text/css" href="/css/copyright.css?v=1.0.0"><p><span>本文标题：</span>Google Gemini 4 云端开发指南</p><p><span>文章作者：</span>feelapi</p><p><span>发布时间：</span>2026-12-16</p><p><span>原始链接：</span><a href="/Google Gemini 4 云端开发指南.html">https://feelapi.com/Google%20Gemini%204%20%E4%BA%91%E7%AB%AF%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.html</a><span class="copy-path"><i class="fa fa-clipboard" data-clipboard-text="https://feelapi.com/Google%20Gemini%204%20%E4%BA%91%E7%AB%AF%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.html"></i></span></p><p><span>版权声明：</span>© 作者原创内容，首发于 feelapi.com 及作者官方公众号，保留一切权利，未经明确书面授权禁止任何个人或机构以任何形式搬运、摘编或用于商业/培训用途。</p></div><br><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1157108924106752" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1157108924106752" data-ad-slot="1062802220" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><div class="tags"><ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/VibeCoding/" rel="tag">VibeCoding</a></li></ul></div><div class="post-nav"><a class="next" href="/Manus%E7%AB%8B%E9%A1%B9%E8%AE%A8%E8%AE%BA%E7%BA%AA%E8%A6%81.html">Manus立项讨论纪要</a></div></div></div></div><div class="pure-u-1-4 hidden_mid_and_down"><div id="sidebar"><div class="widget"><div class="author-info"><a class="info-avatar" href="/about/" title="关于"><img class="nofancybox" src="/images/feelapi.jpg"/></a><p>公众号：鹤图工坊</p><a class="info-icon" href="https://twitter.com/feelapi" title="Twitter" target="_blank" style="margin-inline:5px"> <i class="fa fa-twitter-square" style="margin-inline:5px"></i></a><a class="info-icon" href="mailto:hi@feelapi.com" title="Email" target="_blank" style="margin-inline:5px"> <i class="fa fa-envelope-square" style="margin-inline:5px"></i></a><a class="info-icon" href="https://github.com/feelapi" title="Github" target="_blank" style="margin-inline:5px"> <i class="fa fa-github-square" style="margin-inline:5px"></i></a><a class="info-icon" href="/atom.xml" title="RSS" target="_blank" style="margin-inline:5px"> <i class="fa fa-rss-square" style="margin-inline:5px"></i></a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-folder-o"> 分类</i></div><ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/AI/">AI</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/CAD%E5%BC%80%E5%8F%91/">CAD开发</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%87%A0%E4%BD%95%E5%BB%BA%E6%A8%A1/">几何建模</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%87%A0%E4%BD%95%E7%AE%97%E6%B3%95/">几何算法</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%83%A1%E6%80%9D%E4%B9%B1%E6%83%B3/">胡思乱想</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-star-o"> 标签</i></div><div class="tagcloud"><a href="/tags/CAD%E5%BC%80%E5%8F%91/" style="font-size: 15px;">CAD开发</a> <a href="/tags/%E5%87%A0%E4%BD%95%E5%BC%95%E6%93%8E/" style="font-size: 15px;">几何引擎</a> <a href="/tags/%E5%87%A0%E4%BD%95%E7%AE%97%E6%B3%95/" style="font-size: 15px;">几何算法</a> <a href="/tags/ACIS/" style="font-size: 15px;">ACIS</a> <a href="/tags/CAD/" style="font-size: 15px;">CAD</a> <a href="/tags/BIM/" style="font-size: 15px;">BIM</a> <a href="/tags/%E4%B8%9A%E7%95%8C%E6%96%B0%E9%97%BB/" style="font-size: 15px;">业界新闻</a> <a href="/tags/CAD%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84/" style="font-size: 15px;">CAD软件架构</a> <a href="/tags/VibeCoding/" style="font-size: 15px;">VibeCoding</a> <a href="/tags/AI/" style="font-size: 15px;">AI</a> <a href="/tags/%E8%83%A1%E6%80%9D%E4%B9%B1%E6%83%B3/" style="font-size: 15px;">胡思乱想</a> <a href="/tags/NURBS/" style="font-size: 15px;">NURBS</a> <a href="/tags/%E5%87%A0%E4%BD%95%E5%BB%BA%E6%A8%A1/" style="font-size: 15px;">几何建模</a> <a href="/tags/iTwin-js/" style="font-size: 15px;">iTwin.js</a> <a href="/tags/WEB%E5%BC%80%E5%8F%91/" style="font-size: 15px;">WEB开发</a> <a href="/tags/%E8%81%8C%E5%9C%BA/" style="font-size: 15px;">职场</a> <a href="/tags/%E5%86%B3%E7%AD%96/" style="font-size: 15px;">决策</a> <a href="/tags/%E7%A7%91%E5%AD%A6/" style="font-size: 15px;">科学</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 15px;">读书</a> <a href="/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/" style="font-size: 15px;">软件开发</a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-file-o"> 最近文章</i></div><ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/Google%20Gemini%204%20%E4%BA%91%E7%AB%AF%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.html">Google Gemini 4 云端开发指南</a></li><li class="post-list-item"><a class="post-list-link" href="/Manus%E7%AB%8B%E9%A1%B9%E8%AE%A8%E8%AE%BA%E7%BA%AA%E8%A6%81.html">Manus立项讨论纪要</a></li><li class="post-list-item"><a class="post-list-link" href="/ACIS%E6%A8%A1%E5%9D%97.html">ACIS模块</a></li><li class="post-list-item"><a class="post-list-link" href="/NIST%E7%9A%84EXPRESS%E8%AF%AD%E8%A8%80%E5%B7%A5%E5%85%B7%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C.html">NIST的EXPRESS语言工具开发经验</a></li><li class="post-list-item"><a class="post-list-link" href="/%E5%A4%9A%E8%BE%B9%E5%BD%A2%E5%BB%BA%E6%A8%A1.html">多边形建模</a></li><li class="post-list-item"><a class="post-list-link" href="/%E7%94%A8%E4%BA%8ECAE%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%87%A0%E4%BD%95%E5%BB%BA%E6%A8%A1%E7%89%B9%E6%80%A7.html">用于CAE系统的几何建模特性</a></li><li class="post-list-item"><a class="post-list-link" href="/%E7%94%A8%E4%BA%8E%E5%BC%BA%E5%BA%A6%E5%88%86%E6%9E%90%E7%9A%84%E6%9C%89%E9%99%90%E5%85%83%E7%BD%91%E6%A0%BC%E6%9E%84%E5%BB%BA%E5%9F%BA%E7%A1%80.html">用于强度分析的有限元网格构建基础</a></li><li class="post-list-item"><a class="post-list-link" href="/NURBS%E7%9A%84%E5%8F%91%E6%98%8E%E8%80%85Ken.Versprille%E8%AE%B2%E8%BF%B0CAD%E7%9A%84%E8%BF%87%E5%8E%BB%E7%8E%B0%E5%9C%A8%E5%92%8C%E6%9C%AA%E6%9D%A5.html">NURBS的发明者Ken.Versprille讲述CAD的过去现在和未来</a></li><li class="post-list-item"><a class="post-list-link" href="/%E5%90%8C%E6%AD%A5%E5%BB%BA%E6%A8%A1-%E7%AC%AC%E4%B8%89%E6%AC%A1%E5%B0%9D%E8%AF%95.html">同步建模：第三次尝试</a></li><li class="post-list-item"><a class="post-list-link" href="/%E5%8F%98%E5%88%86%E7%9B%B4%E6%8E%A5%E5%BB%BA%E6%A8%A1-%E5%A6%82%E4%BD%95%E5%9C%A8%E6%97%A0%E5%8E%86%E5%8F%B2CAD%E4%B8%AD%E4%BF%9D%E6%8C%81%E8%AE%BE%E8%AE%A1%E6%84%8F%E5%9B%BE.html">变分直接建模：如何在无历史CAD中保持设计意图</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-external-link"> 友情链接</i></div><ul></ul><a href="https://www.geometrictools.com/" title="Geometric Tools" target="_blank">Geometric Tools</a><ul></ul><a href="https://www.shapr3d.com/content-library/history-of-cad" title="CAD History" target="_blank">CAD History</a></div></div></div><div class="pure-u-1 pure-u-md-3-4"><div id="footer">Copyright © 2026 <a href="/." rel="nofollow">鹤图工坊.</a> Powered by<a rel="nofollow" target="_blank" href="https://hexo.io"> Hexo.</a><a rel="nofollow" target="_blank" href="https://github.com/tufu9441/maupassant-hexo"> Theme</a> by<a rel="nofollow" target="_blank" href="https://github.com/pagecho"> Cho.</a></div></div></div><a class="show" id="rocket" href="#top"></a><script type="text/javascript" src="/js/totop.js?v=1.0.0" async></script><script type="text/javascript" src="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.js" async></script><script type="text/javascript" src="/js/fancybox.js?v=1.0.0" async></script><link rel="stylesheet" type="text/css" href="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.css"><script type="text/javascript" src="/js/copycode.js?v=1.0.0" successtext="复制成功！"></script><link rel="stylesheet" type="text/css" href="/css/copycode.css?v=1.0.0"><script type="text/javascript" src="/js/codeblock-resizer.js?v=1.0.0"></script><script type="text/javascript" src="/js/smartresize.js?v=1.0.0"></script></div></body></html>
