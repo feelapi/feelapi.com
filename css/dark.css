@@ -1,337 +1,580 @@
-    @media (prefers-color-scheme:dark) {
-        /*
-    * 颜色预设
-    */
-         :root {
-            --main-background-color: rgba(18, 18, 18, 1);
-            --block-background-color: rgba(32, 32, 32, 1);
-            --line-background-color: rgba(44, 44, 44, 1);
-            --high-text-color: rgba(255, 255, 255, 0.87);
-            --modium-text-color: rgba(255, 255, 255, 0.60);
-            --disabled-text-color: rgba(255, 255, 255, 0.38);
-        }
-        /*
-    * 背景
-    */
-        body {
-            color: var(--modium-text-color) !important;
-            background-color: var(--main-background-color) !important;
-        }
-        /*
-    * 头部
-    */
-        #logo {
-            color: var(--high-text-color) !important;
-        }
-        #header .site-name .description {
-            color: var(--modium-text-color) !important;
-        }
-        /*
-    * 菜单
-    */
-        #header {
-            border-bottom: 1px solid var(--line-background-color) !important;
-        }
-        #header #nav-menu a {
-            color: var(--modium-text-color) !important;
-        }
-        #header #nav-menu a:hover {
-            border-bottom-color: var(--modium-text-color) !important;
-        }
-        #header #nav-menu a.current {
-            border: 1px solid var(--line-background-color) !important;
-            border-bottom-color: var(--main-background-color) !important;
-        }
-        /*
-    * 文章头
-    */
-        .post .post-title a {
-            color: var(--high-text-color) !important;
-        }
-        .post .post-title {
-            color: var(--high-text-color) !important;
-        }
-        .post .post-meta {
-            color: var(--modium-text-color) !important;
-        }
-        .category a,
-        .category button.submit {
-            color: var(--disabled-text-color) !important;
-        }
-        .category a:active,
-        .category a:hover {
-            color: var(--modium-text-color) !important;
-        }
-        /*
-    * 文章内容
-    */
-        .post .post-content h2,
-        .post .post-content h3 {
-            color: var(--high-text-color) !important;
-        }
-        .post .post-content h2 {
-            border-bottom: 1px solid var(--line-background-color) !important;
-        }
-        .post .post-content {
-            color: var(--modium-text-color) !important;
-        }
-        .post .post-content hr {
-            border-top: 1px solid var(--line-background-color) !important;
-        }
-        .codeblock,
-        figure.highlight {
-            color: var(--modium-text-color) !important;
-            background: var(--block-background-color) !important;
-        }
-        .codeblock .gutter,
-        figure.highlight .gutter {
-            background: var(--block-background-color) !important;
-            border-right: 1px solid var(--line-background-color) !important;
-        }
-        .btn-copy {
-            color: var(--disabled-text-color) !important;
-        }
-        .btn-copy:hover {
-            color: var(--modium-text-color) !important;
-        }
-        .codeblock .code pre::-webkit-scrollbar,
-        figure.highlight .code pre::-webkit-scrollbar {
-            background: var(--block-background-color) !important;
-        }
-        .codeblock .code pre::-webkit-scrollbar-thumb,
-        figure.highlight .code pre::-webkit-scrollbar-thumb {
-            background: var(--disabled-text-color) !important;
-        }
-        .post .post-content p code {
-            background: var(--block-background-color) !important;
-        }
-        .post .post-content ol code,
-        .post .post-content ul code {
-            background: var(--block-background-color) !important;
-        }
-        table th {
-            border-bottom: 2px solid var(--line-background-color) !important;
-        }
-        table tr:nth-child(2n) {
-            background: var(--block-background-color) !important;
-        }
-        .readmore a {
-            color: var(--modium-text-color);
-            border: 1px solid var(--line-background-color);
-        }
-        .readmore a:hover {
-            background: var(--block-background-color) !important;
-        }
-        .stressed-quote::before,
-        blockquote::before {
-            color: var(--high-text-color);
-        }
-        .stressed,
-        blockquote {
-            color: var(--modium-text-color);
-        }
-        /*
-    * 历史
-    */
-        #process {
-            background: var(--main-background-color) !important;
-        }
-        #process .dot_tp {
-            background-color: var(--main-background-color) !important;
-            border: 3px solid var(--block-background-color) !important;
-        }
-        #process .line {
-            background: var(--block-background-color) !important;
-        }
-        #process .dot_bt {
-            background-color: var(--main-background-color) !important;
-            border: 3px solid var(--block-background-color) !important;
-        }
-        #process .timeline-centered::before {
-            background: var(--block-background-color) !important;
-        }
-        #process .timeline-centered .timeline-entry .timeline-entry-inner .timeline-icon {
-            background: var(--main-background-color) !important;
-            color: var(--modium-text-color) !important;
-            border: 4px solid var(--line-background-color) !important;
-        }
-        #process span.number {
-            color: var(--modium-text-color);
-        }
-        #process .timeline-centered .timeline-entry .timeline-entry-inner .timeline-label {
-            background: var(--block-background-color) !important;
-        }
-        #process .born,
-        #process .present {
-            color: var(--modium-text-color);
-            background: var(--block-background-color) !important;
-        }
-        #process .timeline-centered .timeline-entry .timeline-entry-inner .timeline-label::after {
-            border-color: rgba(0, 0, 0, 0) var(--block-background-color) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0);
-        }
-        #process .born::after,
-        #process .present::after {
-            border-color: var(--main-background-color) !important;
-            border-left-color: var(--block-background-color) !important;
-        }
-        /*
-    * 归档
-    */
-        .post-archive a,
-        .post-archive button.submit {
-            color: var(--disabled-text-color) !important;
-        }
-        .post-archive a:active,
-        .post-archive a:hover {
-            color: var(--modium-text-color) !important;
-        }
-        /*
-    * 分类
-    */
-        .label-title {
-            color: var(--disabled-text-color) !important;
-        }
-        /*
-    * 右边组件
-    */
-        #sidebar {
-            border-left: 1px solid var(--line-background-color) !important;
-        }
-        #sidebar .widget .widget-title {
-            color: var(--modium-text-color) !important;
-            border-bottom: 1px solid var(--line-background-color) !important;
-        }
-        #sidebar .widget .category-list-count {
-            color: var(--disabled-text-color) !important;
-        }
-        #sidebar a,
-        #sidebar button.submit {
-            color: var(--disabled-text-color) !important;
-        }
-        #sidebar a:active,
-        #sidebar a:hover {
-            color: var(--modium-text-color) !important;
-        }
-        #sidebar .widget .search-form input {
-            background: var(--main-background-color) 8px 8px no-repeat url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6%2BR8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAG11AABzoAAA%2FN0AAINkAABw6AAA7GgAADA%2BAAAQkOTsmeoAAAESSURBVHjajNCxS9VRGMbxz71E4OwgoXPQxVEpXCI47%2BZqGP0LCoJO7UVD3QZzb3SwcHB7F3Uw3Zpd%2FAPCcJKG7Dj4u%2FK7Pwp94HDg5Xyf5z1Pr9YKImKANTzFXxzjU2ae6qhXaxURr%2FAFl9hHDy%2FwEK8z89sYVEp5gh84wMvMvGiSJ%2FEV85jNzLMR1McqfmN5BEBmnmMJFSvtpH7jdJiZv7q7Z%2BZPfMdcF6rN%2FT%2F1m2LGBkd4HhFT3dcRMY2FpskxaLNpayciHrWAGeziD7b%2BVfkithuTk8bkGa4wgWFmbrSTZOYeBvjc%2BucQj%2FEe6xHx4Taq1nrnKaW8K6XUUsrHWuvNevdRRLzFGwzvDbXAB9cDAHvhedDruuxSAAAAAElFTkSuQmCC);
-            border: 1px solid var(--line-background-color);
-        }
-        #local-search-result {
-            background-color: var(--main-background-color) !important;
-        }
-        input:focus {
-            outline: var(--main-background-color) auto 1px !important;
-        }
-        p.search-result {
-            color: var(--disabled-text-color) !important;
-        }
-        #toc {
-            border: 1px solid var(--line-background-color) !important;
-        }
-        #toc a,
-        #toc button.submit {
-            color: var(--disabled-text-color) !important;
-        }
-        #toc a:active,
-        #toc a:hover {
-            color: var(--modium-text-color) !important;
-        }
-        /*
-    * 底部
-    */
-        .page-navigator {
-            border-top: 1px solid var(--line-background-color) !important;
-        }
-        .page-navigator .current {
-            background: var(--block-background-color) !important;
-        }
-        .page-navigator a,
-        .page-navigator span {
-            border: 1px solid var(--line-background-color) !important;
-        }
-        .page-navigator a:hover,
-        .page-navigator span:hover {
-            background: var(--block-background-color) !important;
-        }
-        #donate #DonateText {
-            color: var(--block-background-color) !important;
-            filter: grayscale(1);
-        }
-        #donate #github {
-            filter: Invert();
-            opacity: 1 !important;
-        }
-        #donate #donateBox {
-            border: 1px solid var(--line-background-color) !important;
-            opacity: 1;
-        }
-        #donate #donateBox li {
-            background-color: var(--high-text-color) !important;
-            border-right: 1px solid var(--line-background-color) !important;
-        }
-        #donate #donateBox li:hover {
-            filter: none;
-        }
-        #donate #QRBox {
-            background-color: rgba(255, 255, 255, .1);
-        }
-        .post-copyright {
-            background: var(--block-background-color) !important;
-        }
-        .post-copyright span {
-            color: var(--disabled-text-color) !important;
-        }
-        .post-copyright .copy-path:hover {
-            color: var(--modium-text-color) !important;
-        }
-        .post-copyright :hover .fa-clipboard {
-            color: var(--modium-text-color) !important;
-        }
-        .tags a,
-        .tags button.submit {
-            color: var(--disabled-text-color) !important;
-        }
-        .tags a:active,
-        .tags a:hover {
-            color: var(--modium-text-color) !important;
-        }
-        .article-share-link,
-        .article-share-link.submit {
-            color: var(--disabled-text-color) !important;
-        }
-        .article-share-link:active,
-        .article-share-link:hover {
-            color: var(--modium-text-color) !important;
-        }
-        .post-nav {
-            border-top: 1px solid var(--line-background-color) !important;
-        }
-        .post-nav a,
-        .post-nav button.submit {
-            color: var(--disabled-text-color) !important;
-        }
-        .post-nav a:active,
-        .post-nav a:hover {
-            color: var(--modium-text-color) !important;
-        }
-        .gt-container .gt-meta {
-            border-bottom: 1px solid var(--line-background-color) !important;
-        }
-        .gt-container .gt-header-textarea {
-            border: 1px solid var(--line-background-color) !important;
-            background: var(--block-background-color) !important;
-        }
-        .gt-container .gt-header-textarea:hover {
-            background: var(--block-background-color) !important;
-        }
-        .gt-container .gt-header-preview {
-            border: 1px solid var(--line-background-color) !important;
-            background: var(--block-background-color) !important;
-        }
-        .markdown-body {
-            color: var(--modium-text-color) !important;
-        }
-        .gt-container .gt-ico-github .gt-svg {
-            filter: invert(1);
-        }
-    }
+/* Compact Theme Toggle Button (top-right aligned with site title, above RSS) */
+#header .theme-toggle-btn {
+  position: absolute;
+  top: 62px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+#header .theme-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: #ccc;
+  color: #222;
+}
+
+#header .theme-toggle-btn:focus-visible {
+  outline: 2px solid #666;
+  outline-offset: 2px;
+}
+
+#header .theme-toggle-btn .theme-icon {
+  display: block;
+}
+
+#header .theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] #header .theme-toggle-btn {
+  border-color: var(--border-color);
+  color: var(--text-medium);
+}
+
+html[data-theme="dark"] #header .theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
+  color: var(--text-high);
+}
+
+html[data-theme="dark"] #header .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] #header .theme-toggle-btn .icon-sun {
+  display: block;
+}
+
+/* Dark Mode (driven by html[data-theme="dark"]) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #16181c;
+  --bg-surface: #1f2329;
+  --bg-elevated: #272c35;
+  --border-color: #2d333b;
+  --border-strong: #444c56;
+  --text-high: #e6edf3;
+  --text-medium: #b1bac4;
+  --text-muted: #8b949e;
+  --link-color: #8ab4f8;
+  --link-hover: #aecbfa;
+}
+
+html[data-theme="dark"] body {
+  color: var(--text-medium) !important;
+  background-color: var(--bg-main) !important;
+}
+
+/* Header & Navigation */
+html[data-theme="dark"] #logo {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] #header {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] #header .site-name .description {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] #header #nav-menu a {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] #header #nav-menu a:hover {
+  color: var(--text-high) !important;
+  border-bottom-color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] #header #nav-menu a.current {
+  color: var(--text-high) !important;
+  border: 1px solid var(--border-color) !important;
+  border-bottom-color: var(--bg-main) !important;
+  background-color: var(--bg-main) !important;
+}
+
+/* Post & Page Content */
+html[data-theme="dark"] .post .post-title,
+html[data-theme="dark"] .post .post-title a {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .post .post-meta {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .post .post-content {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] .post .post-content h1,
+html[data-theme="dark"] .post .post-content h2,
+html[data-theme="dark"] .post .post-content h3,
+html[data-theme="dark"] .post .post-content h4,
+html[data-theme="dark"] .post .post-content h5,
+html[data-theme="dark"] .post .post-content h6,
+html[data-theme="dark"] .post .post-content strong {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .post .post-content h2 {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] .post .post-content a {
+  color: var(--link-color);
+  border-bottom-color: var(--border-color);
+}
+
+html[data-theme="dark"] .post .post-content a:hover {
+  color: var(--link-hover);
+}
+
+html[data-theme="dark"] .post .post-content hr {
+  border-top: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] .post .post-content img {
+  border: 1px solid var(--border-color);
+  filter: brightness(0.95);
+}
+
+html[data-theme="dark"] .post .post-content .caption {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .stressed-quote::before,
+html[data-theme="dark"] blockquote::before {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .stressed,
+html[data-theme="dark"] blockquote {
+  color: var(--text-muted);
+  border-left-color: var(--border-strong);
+  background: var(--bg-surface);
+  padding: 0.8em 1.2em 0.8em 56px;
+  border-radius: 4px;
+}
+
+/* Code & Syntax Highlighting */
+html[data-theme="dark"] .codeblock,
+html[data-theme="dark"] figure.highlight {
+  color: var(--text-high) !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .codeblock figcaption,
+html[data-theme="dark"] figure.highlight figcaption {
+  background: var(--bg-surface) !important;
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .codeblock figcaption a,
+html[data-theme="dark"] figure.highlight figcaption a {
+  color: var(--link-color) !important;
+}
+
+html[data-theme="dark"] .codeblock .gutter,
+html[data-theme="dark"] figure.highlight .gutter {
+  background: var(--bg-surface) !important;
+  border-right: 1px solid var(--border-color) !important;
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .codeblock .gutter pre,
+html[data-theme="dark"] figure.highlight .gutter pre {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] figure.highlight .comment,
+html[data-theme="dark"] figure.highlight .quote {
+  color: #8b949e;
+}
+
+html[data-theme="dark"] figure.highlight .keyword,
+html[data-theme="dark"] figure.highlight .selector-tag,
+html[data-theme="dark"] figure.highlight .subst {
+  color: #ff7b72;
+}
+
+html[data-theme="dark"] figure.highlight .string,
+html[data-theme="dark"] figure.highlight .doctag,
+html[data-theme="dark"] figure.highlight .regexp {
+  color: #a5d6ff;
+}
+
+html[data-theme="dark"] figure.highlight .number,
+html[data-theme="dark"] figure.highlight .literal,
+html[data-theme="dark"] figure.highlight .variable,
+html[data-theme="dark"] figure.highlight .template-variable {
+  color: #79c0ff;
+}
+
+html[data-theme="dark"] figure.highlight .title,
+html[data-theme="dark"] figure.highlight .section,
+html[data-theme="dark"] figure.highlight .selector-id,
+html[data-theme="dark"] figure.highlight.js .code .tag .title {
+  color: #d2a8ff;
+}
+
+html[data-theme="dark"] figure.highlight .attr,
+html[data-theme="dark"] figure.highlight .attribute,
+html[data-theme="dark"] figure.highlight .built_in {
+  color: #ffa657;
+}
+
+html[data-theme="dark"] figure.highlight.diff .code .addition {
+  color: #7ee787;
+  background-color: rgba(46, 160, 67, 0.15);
+}
+
+html[data-theme="dark"] figure.highlight.diff .code .deletion {
+  color: #ffa198;
+  background-color: rgba(248, 81, 73, 0.15);
+}
+
+html[data-theme="dark"] .btn-copy {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .btn-copy:hover {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .codeblock .code pre::-webkit-scrollbar,
+html[data-theme="dark"] figure.highlight .code pre::-webkit-scrollbar {
+  background: var(--bg-surface) !important;
+}
+
+html[data-theme="dark"] .codeblock .code pre::-webkit-scrollbar-thumb,
+html[data-theme="dark"] figure.highlight .code pre::-webkit-scrollbar-thumb {
+  background: var(--border-strong) !important;
+}
+
+html[data-theme="dark"] .post .post-content p code,
+html[data-theme="dark"] .post .post-content ol code,
+html[data-theme="dark"] .post .post-content ul code,
+html[data-theme="dark"] .post .post-content td code,
+html[data-theme="dark"] .post .post-content th code,
+html[data-theme="dark"] .post .post-content blockquote code {
+  background: var(--bg-elevated) !important;
+  color: var(--text-high) !important;
+}
+
+/* Tables */
+html[data-theme="dark"] table th {
+  color: var(--text-high) !important;
+  border-bottom: 2px solid var(--border-strong) !important;
+}
+
+html[data-theme="dark"] table td {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] table tr:nth-child(2n) {
+  background: var(--bg-surface) !important;
+}
+
+html[data-theme="dark"] .codeblock table td,
+html[data-theme="dark"] figure.highlight table td {
+  border-bottom: none !important;
+}
+
+html[data-theme="dark"] .codeblock table tr:nth-child(2n),
+html[data-theme="dark"] figure.highlight table tr:nth-child(2n) {
+  background: transparent !important;
+}
+
+/* Readmore, Pagination, Copyright, Archive & Tags */
+html[data-theme="dark"] .readmore a {
+  color: var(--text-medium);
+  border: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .readmore a:hover {
+  color: var(--text-high);
+  background: var(--bg-surface) !important;
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .article-tag-list-item {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .article-tag-list-item a {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] .article-tag-list-item:hover {
+  background: var(--bg-elevated) !important;
+}
+
+html[data-theme="dark"] .article-tag-list-item:hover a {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .post .post-content .tagcloud a {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-medium);
+}
+
+html[data-theme="dark"] .post .post-content .tagcloud a:hover {
+  background: var(--bg-elevated);
+  border-color: var(--text-muted);
+  color: var(--text-high);
+}
+
+html[data-theme="dark"] .post .post-content .one-tag-list .tag-name {
+  color: var(--text-high);
+}
+
+html[data-theme="dark"] .post-archive h2 {
+  color: var(--text-high);
+}
+
+html[data-theme="dark"] .post-copyright {
+  background: var(--bg-surface) !important;
+  border-left-color: var(--border-strong) !important;
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .post-copyright span,
+html[data-theme="dark"] .post-copyright a {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] .post-copyright .copy-path:hover,
+html[data-theme="dark"] .post-copyright :hover .fa-clipboard {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .page-navigator {
+  border-top: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] .page-navigator .current {
+  background: var(--bg-elevated) !important;
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .page-navigator a,
+html[data-theme="dark"] .page-navigator span {
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] .page-navigator a:hover {
+  background: var(--bg-surface) !important;
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .post-nav {
+  border-top: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] .post-nav a,
+html[data-theme="dark"] .tags a,
+html[data-theme="dark"] .category a,
+html[data-theme="dark"] .post-archive a,
+html[data-theme="dark"] .article-share-link {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .post-nav a:hover,
+html[data-theme="dark"] .tags a:hover,
+html[data-theme="dark"] .category a:hover,
+html[data-theme="dark"] .post-archive a:hover,
+html[data-theme="dark"] .article-share-link:hover {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .label-title {
+  color: var(--text-muted) !important;
+}
+
+/* Sidebar, Search & TOC */
+html[data-theme="dark"] #sidebar {
+  border-left: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] #sidebar .widget .widget-title {
+  color: var(--text-high) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] #sidebar .widget .category-list-count {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] #sidebar a,
+html[data-theme="dark"] #sidebar button.submit {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] #sidebar a:hover,
+html[data-theme="dark"] #sidebar a:active {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] #sidebar .widget .search-form input {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-high) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] #sidebar .widget .search-form input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] #sidebar .widget .search-form input:focus {
+  outline: none !important;
+  border-color: var(--border-strong) !important;
+}
+
+html[data-theme="dark"] #local-search-result {
+  background-color: var(--bg-surface) !important;
+}
+
+html[data-theme="dark"] a.search-result-title {
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] p.search-result {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] em.search-keyword {
+  color: var(--link-color) !important;
+}
+
+html[data-theme="dark"] #toc {
+  border: 1px solid var(--border-color) !important;
+  background: var(--bg-surface) !important;
+}
+
+html[data-theme="dark"] #toc a {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] #toc a:hover {
+  color: var(--text-high) !important;
+}
+
+/* Donate & Comments (if enabled) */
+html[data-theme="dark"] #donate #DonateText {
+  color: var(--bg-surface) !important;
+  filter: grayscale(1);
+}
+
+html[data-theme="dark"] #donate #github {
+  filter: invert(1);
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] #donate #donateBox {
+  border: 1px solid var(--border-color) !important;
+  opacity: 1;
+}
+
+html[data-theme="dark"] #donate #donateBox li {
+  background-color: var(--text-high) !important;
+  border-right: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] #donate #donateBox li:hover {
+  filter: none;
+}
+
+html[data-theme="dark"] #donate #QRBox {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .gt-container .gt-meta {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+html[data-theme="dark"] .gt-container .gt-header-textarea,
+html[data-theme="dark"] .gt-container .gt-header-textarea:hover,
+html[data-theme="dark"] .gt-container .gt-header-preview {
+  border: 1px solid var(--border-color) !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-high) !important;
+}
+
+html[data-theme="dark"] .markdown-body {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] .gt-container .gt-ico-github .gt-svg {
+  filter: invert(1);
+}
+
+html[data-theme="dark"] #waline {
+  --waline-white: var(--bg-main);
+  --waline-light-grey: var(--text-muted);
+  --waline-dark-grey: var(--text-medium);
+  --waline-text-color: var(--text-medium);
+  --waline-bgcolor: var(--bg-main);
+  --waline-bgcolor-light: var(--bg-surface);
+  --waline-bgcolor-hover: var(--bg-elevated);
+  --waline-border-color: var(--border-color);
+  --waline-disable-bgcolor: var(--bg-surface);
+  --waline-disable-color: var(--text-muted);
+  --waline-bq-color: var(--bg-surface);
+  --waline-info-bgcolor: var(--bg-surface);
+  --waline-info-color: var(--text-muted);
+}
+
+/* Timeline / History */
+html[data-theme="dark"] #process {
+  background: var(--bg-main) !important;
+}
+
+html[data-theme="dark"] #process .dot_tp,
+html[data-theme="dark"] #process .dot_bt {
+  background-color: var(--bg-main) !important;
+  border: 3px solid var(--bg-surface) !important;
+}
+
+html[data-theme="dark"] #process .line,
+html[data-theme="dark"] #process .timeline-centered::before,
+html[data-theme="dark"] #process .timeline-centered .timeline-entry .timeline-entry-inner .timeline-label,
+html[data-theme="dark"] #process .born,
+html[data-theme="dark"] #process .present {
+  background: var(--bg-surface) !important;
+  color: var(--text-medium);
+}
+
+html[data-theme="dark"] #process .timeline-centered .timeline-entry .timeline-entry-inner .timeline-icon {
+  background: var(--bg-main) !important;
+  color: var(--text-medium) !important;
+  border: 4px solid var(--border-color) !important;
+}
+
+/* Footer */
+html[data-theme="dark"] #footer {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] #footer a {
+  color: var(--text-medium) !important;
+}
+
+html[data-theme="dark"] #footer a:hover {
+  color: var(--text-high) !important;
+}
